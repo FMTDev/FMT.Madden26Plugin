@@ -29,7 +29,7 @@ namespace Madden26Plugin
             CleanupTask = Task.Run(async () =>
             {
                 int attempts = 90;
-                while ((Process.GetProcessesByName("FMT.FrostbiteGameLoader").Any() || Process.GetProcessesByName("EAAntiCheat.GameServiceLauncher").Any()) && attempts-- > 0)
+                while ((Process.GetProcessesByName("tbiteGameLoader").Any() || Process.GetProcessesByName("EAAntiCheat.GameServiceLauncher").Any()) && attempts-- > 0)
                 {
                     await Task.Delay(1000);
                 }

@@ -83,7 +83,7 @@ public class Madden26AssetCompiler : Frostbite2025AssetCompiler, IAssetCompiler,
         if (File.Exists(Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe")) && !File.Exists(Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe.backup")))
             File.Move(Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe"), Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe.backup"));
 
-        DeployEmbeddedResource("FMT.Core.FMTLauncher.FMT.FrostbiteGameLoader.exe", Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe"));
+        DeployEmbeddedResource("FMT.Core.FMTLauncher.tbiteGameLoader.exe", Path.Combine(fss.BasePath, "EAAntiCheat.GameServiceLauncher.exe"));
 
         //return await base.PreCompile(logger, modExecutor);
         return true;

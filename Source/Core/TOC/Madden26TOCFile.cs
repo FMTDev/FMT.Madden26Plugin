@@ -66,20 +66,20 @@ namespace Madden26Plugin.TOC
 
         public override void ReadChunkData(NativeReader nativeReader)
         {
-            if (MetaData.ChunkCount == 0)
+            if (MetaData.MD6_ChunkCount == 0)
                 return;
 
-            nativeReader.Position = 556 + MetaData.ChunkFlagOffsetPosition;
-            for (int chunkIndex = 0; chunkIndex < MetaData.ChunkCount; chunkIndex++)
+            nativeReader.Position = 556 + MetaData.MD4_ChunkFlagOffsetPosition;
+            for (int chunkIndex = 0; chunkIndex < MetaData.MD6_ChunkCount; chunkIndex++)
             {
                 ListTocChunkFlags.Add(nativeReader.ReadInt(Endian.Big));
             }
-            nativeReader.Position = 556 + MetaData.ChunkGuidOffset;
-            TocChunkGuids = new Guid[MetaData.ChunkCount];
+            nativeReader.Position = 556 + MetaData.MD5_ChunkGuidOffset;
+            TocChunkGuids = new Guid[MetaData.MD6_ChunkCount];
 
             var TOCChunkByOffset = new Dictionary<uint, ChunkAssetEntry>();
 
-            for (int chunkIndex = 0; chunkIndex < MetaData.ChunkCount; chunkIndex++)
+            for (int chunkIndex = 0; chunkIndex < MetaData.MD6_ChunkCount; chunkIndex++)
             {
                 Guid guidReverse = nativeReader.ReadGuidReverse();
                 TocChunkGuids[chunkIndex] = guidReverse;
@@ -98,16 +98,16 @@ namespace Madden26Plugin.TOC
                 TOCChunkByOffset.Add(order, TocChunks[(int)(order / 4u)]);
             }
 
-            var expectedOffsetAfterGuid = 556 + MetaData.ChunkGuidOffset + (4 * MetaData.ChunkCount) + (16 * MetaData.ChunkCount);
+            var expectedOffsetAfterGuid = 556 + MetaData.MD5_ChunkGuidOffset + (4 * MetaData.MD6_ChunkCount) + (16 * MetaData.MD6_ChunkCount);
             if (nativeReader.Position != expectedOffsetAfterGuid)
             {
                 throw new Exception("We are not where we expected to be!");
             }
 
-            nativeReader.Position = 556 + MetaData.ChunkEntryOffset;
-            for (int chunkIndex = 0; chunkIndex < MetaData.ChunkCount; chunkIndex++)
+            nativeReader.Position = 556 + MetaData.MD7_ChunkEntryOffset;
+            for (int chunkIndex = 0; chunkIndex < MetaData.MD6_ChunkCount; chunkIndex++)
             {
-                uint chunkIdentificationOffset = (uint)(nativeReader.Position - 556 - MetaData.DataOffset) / 4u;
+                uint chunkIdentificationOffset = (uint)(nativeReader.Position - 556 - MetaData.MD10_DataOffset) / 4u;
                 ChunkAssetEntry tocChunk = TOCChunkByOffset[chunkIdentificationOffset];
                 tocChunk.IsTocChunk = true;
 
